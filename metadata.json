@@ -1,0 +1,6 @@
+{
+  "name": "MixTube DJ",
+  "description": "Consola DJ de doble plato en el navegador con mezcla sincronizada de audio y video desde YouTube, modo AutoMix por estilo o playlist y rótulos profesionales en pantalla.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0d12;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Studio hardware fader styling */
+input[type="range"].dj-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].dj-fader:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+input[type="range"].dj-fader::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #1e2433;
+  border: 1px solid #2b3347;
+}
+
+input[type="range"].dj-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 36px;
+  margin-top: -16px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 48%, #94a3b8 52%, #e2e8f0 100%);
+  border: 1px solid #475569;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+input[type="range"].dj-fader::-moz-range-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: #1e2433;
+  border: 1px solid #2b3347;
+}
+
+input[type="range"].dj-fader::-moz-range-thumb {
+  width: 26px;
+  height: 36px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 48%, #94a3b8 52%, #e2e8f0 100%);
+  border: 1px solid #475569;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* Compact slider for pitch / EQ / volume */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #222938;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  border: 1px solid #475569;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #222938;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  border: 1px solid #475569;
+}
+
+/* Realistic vinyl disc surface grooves */
+.vinyl-grooves {
+  background:
+    radial-gradient(circle at center, transparent 31%, rgba(255, 255, 255, 0.04) 31.5%, transparent 32%),
+    repeating-radial-gradient(
+      circle at center,
+      #10131a 0px,
+      #10131a 2px,
+      #171c26 2.5px,
+      #10131a 4px
+    );
+}
+
+.vinyl-sheen {
+  background: conic-gradient(
+    from 25deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.09) 32deg,
+    transparent 65deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.07) 215deg,
+    transparent 250deg
+  );
+}
+
+/* Broadcast lower-third entrance & exit curves */
+.lower-third-panel {
+  transition:
+    opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.lower-third-entering,
+.lower-third-visible {
+  opacity: 0.85;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0px);
+}
+
+.lower-third-exiting {
+  opacity: 0;
+  transform: translate3d(-14px, 8px, 0);
+  filter: blur(2px);
+}
+
+.lower-third-hidden {
+  opacity: 0;
+  transform: translate3d(-20px, 12px, 0);
+  pointer-events: none;
+}
+
+/* Elegant gala typography & smooth compositor-only animations for Karaoke singer banner */
+.font-gala {
+  font-family: "Playfair Display", Georgia, Cambria, serif;
+}
+
+@keyframes singer-glass-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes singer-ribbon-eq {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.singer-shimmer-beam {
+  animation: singer-glass-shimmer 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.singer-eq-bar {
+  transform-origin: bottom center;
+  animation: singer-ribbon-eq 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lower-third-panel {
+    transition: opacity 250ms linear;
+  }
+  .singer-shimmer-beam,
+  .singer-eq-bar {
+    animation: none;
+  }
+}
